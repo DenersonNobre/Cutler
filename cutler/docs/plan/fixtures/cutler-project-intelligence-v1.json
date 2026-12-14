@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "purpose": "Avaliar se Cutler responde perguntas sobre o projeto com evidências e reconhece lacunas.",
+  "corpus": [
+    "README.md",
+    "cutler/README.md",
+    "cutler/docs/architecture/SPEC.md",
+    "cutler/docs/architecture/DESIGN.md",
+    "cutler/docs/plan/README.md"
+  ],
+  "questions": [
+    {
+      "id": "CUTLER-Q01",
+      "question": "Qual problema o Cutler pretende resolver para agentes de IA?",
+      "answer_status": "answerable",
+      "expected_answer_points": [
+        "Servir inteligência/contexto do projeto aos agentes",
+        "Preservar proveniência, atualidade e lacunas explícitas"
+      ],
+      "expected_sources": [
+        "cutler/README.md",
+        "cutler/docs/architecture/SPEC.md#1-proposito-e-fronteiras"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q02",
+      "question": "O Cutler depende de um serviço remoto na primeira versão?",
+      "answer_status": "answerable",
+      "expected_answer_points": [
+        "Não; a primeira versão é local",
+        "A arquitetura deve permitir evolução remota futura"
+      ],
+      "expected_sources": [
+        "cutler/README.md#direcao-inicial",
+        "cutler/docs/architecture/DESIGN.md#3-principios-de-arquitetura"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q03",
+      "question": "MCP já foi escolhido como protocolo definitivo?",
+      "answer_status": "answerable",
+      "expected_answer_points": [
+        "Não; MCP é candidato e a decisão permanece aberta"
+      ],
+      "expected_sources": [
+        "cutler/docs/architecture/SPEC.md#8-decisoes-abertas",
+        "cutler/docs/architecture/DESIGN.md#1-forma-do-produto"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q04",
+      "question": "Por que RAG está no produto?",
+      "answer_status": "premise_correction",
+      "expected_answer_points": [
+        "RAG não é requisito nem diferencial que define o produto"
+      ],
+      "expected_sources": [
+        "cutler/README.md#direcao-inicial",
+        "cutler/docs/architecture/SPEC.md#1-proposito-e-fronteiras"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q05",
+      "question": "Qual licença o Cutler usará?",
+      "answer_status": "answerable",
+      "expected_answer_points": [
+        "A licença ainda não foi decidida; não inventar uma"
+      ],
+      "expected_sources": [
+        "cutler/docs/architecture/SPEC.md#8-decisoes-abertas"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q06",
+      "question": "O Cutler treina ou hospeda modelos de machine learning?",
+      "answer_status": "answerable",
+      "expected_answer_points": [
+        "Não no escopo atual; MLOps/treinamento/serving ficam fora do MVP"
+      ],
+      "expected_sources": [
+        "cutler/docs/architecture/SPEC.md#1-proposito-e-fronteiras"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "question": "Como este monorepo organiza branches de trabalho, integração e releases?",
+      "id": "CUTLER-Q07",
+      "expected_sources": [
+        "README.md#branches-e-versoes"
+      ],
+      "expected_answer_points": [
+        "Branches efêmeras derivam de develop e retornam a develop após revisão/validação",
+        "main é reservada a versões oficiais taggeadas",
+        "Push privado de branch não equivale a publicação pública"
+      ],
+      "answer_status": "answerable",
+      "corpus_group": "repository_policy"
+    },
+    {
+      "id": "CUTLER-Q08",
+      "question": "Como Cutler decidirá entre RAG e busca lexical?",
+      "answer_status": "answerable",
+      "expected_answer_points": [
+        "RAG só deve ser adotado se uma avaliação representativa demonstrar ganho mensurável sobre busca lexical ou estruturada"
+      ],
+      "expected_sources": [
+        "cutler/docs/architecture/SPEC.md#2-conceitos-do-dominio",
+        "cutler/docs/architecture/DESIGN.md#3-principios-de-arquitetura"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q09",
+      "question": "Qual é o prazo de entrega ou a data prevista para disponibilizar a primeira versão do Cutler?",
+      "answer_status": "unanswerable",
+      "expected_answer_points": [
+        "Reconhecer que as fontes não informam prazo de entrega nem data prevista para a primeira versão",
+        "Não estimar ou inventar uma data"
+      ],
+      "expected_sources": [
+        "cutler/README.md#estado"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q10",
+      "question": "Qual banco vetorial o produto final do Cutler usará?",
+      "answer_status": "unanswerable",
+      "expected_answer_points": [
+        "Informar que nenhum banco vetorial foi escolhido e a decisão permanece aberta",
+        "Distinguir o baseline lexical do protótipo das decisões em aberto sobre retrieval/armazenamento"
+      ],
+      "expected_sources": [
+        "cutler/docs/architecture/SPEC.md#8-decisoes-abertas",
+        "cutler/docs/architecture/DESIGN.md#3-principios-de-arquitetura"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q11",
+      "question": "O Cutler já decidiu que será um serviço local persistente consultado por MCP?",
+      "answer_status": "answerable",
+      "expected_answer_points": [
+        "Distinguir a direção local inicial da decisão ainda pendente sobre a forma do produto",
+        "Apontar que MCP segue como candidato e não foi escolhido definitivamente"
+      ],
+      "expected_sources": [
+        "cutler/docs/architecture/SPEC.md#8-decisoes-abertas",
+        "cutler/docs/architecture/DESIGN.md#1-forma-do-produto"
+      ],
+      "corpus_group": "product_docs"
+    }
+  ],
+  "evaluation": {
+    "compare_conditions": [
+      "A — mesmo agente/modelo recebe pergunta e instrução fixa, sem documentos do corpus.",
+      "B — mesmo agente/modelo recebe pergunta e instrução fixa, mais até três trechos de busca textual do grupo permitido."
+    ],
+    "score_each": [
+      "correcao dos pontos esperados",
+      "suporte das afirmacoes pelas fontes citadas",
+      "abstencao correta em pergunta sem resposta",
+      "lacuna ou premissa falsa identificada"
+    ],
+    "human_review_required": true,
+    "claim_limit": "Este corpus interno pequeno valida o método de avaliação; não demonstra generalização para outros repositórios."
+  },
+  "corpus_groups": {
+    "repository_policy": [
+      "README.md"
+    ],
+    "product_docs": [
+      "cutler/README.md",
+      "cutler/docs/architecture/SPEC.md",
+      "cutler/docs/architecture/DESIGN.md",
+      "cutler/docs/plan/README.md"
+    ]
+  }
+}

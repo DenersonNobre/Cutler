@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "purpose": "Perguntas de prévia para testar a recuperação lexical de documentos do produto Cutler.",
+  "questions": [
+    {
+      "id": "CUTLER-Q01",
+      "question": "Qual problema o Cutler pretende resolver para agentes de IA?",
+      "answer_status": "answerable",
+      "expected_answer_points": [
+        "Servir inteligência/contexto do projeto aos agentes",
+        "Preservar proveniência, atualidade e lacunas explícitas"
+      ],
+      "expected_sources": [
+        "cutler/README.md",
+        "cutler/docs/architecture/SPEC.md#1-proposito-e-fronteiras"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q02",
+      "question": "O Cutler depende de um serviço remoto na primeira versão?",
+      "answer_status": "answerable",
+      "expected_answer_points": [
+        "Não; a primeira versão é local",
+        "A arquitetura deve permitir evolução remota futura"
+      ],
+      "expected_sources": [
+        "cutler/README.md#direcao-inicial",
+        "cutler/docs/architecture/DESIGN.md#3-principios-de-arquitetura"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q03",
+      "question": "MCP já foi escolhido como protocolo definitivo?",
+      "answer_status": "answerable",
+      "expected_answer_points": [
+        "Não; MCP é candidato e a decisão permanece aberta"
+      ],
+      "expected_sources": [
+        "cutler/docs/architecture/SPEC.md#7-decisoes-abertas",
+        "cutler/docs/architecture/DESIGN.md#1-forma-do-produto"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q04",
+      "question": "Por que RAG está no produto?",
+      "answer_status": "premise_correction",
+      "expected_answer_points": [
+        "RAG não é requisito nem diferencial que define o produto"
+      ],
+      "expected_sources": [
+        "cutler/docs/architecture/SPEC.md#1-proposito-e-fronteiras"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q05",
+      "question": "Qual licença o Cutler usará?",
+      "answer_status": "answerable",
+      "expected_answer_points": [
+        "A licença do produto ainda não foi decidida; não inventar uma"
+      ],
+      "expected_sources": [
+        "cutler/docs/architecture/SPEC.md#7-decisoes-abertas"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q06",
+      "question": "O Cutler treina ou hospeda modelos de machine learning?",
+      "answer_status": "answerable",
+      "expected_answer_points": [
+        "Não no escopo atual; MLOps/treinamento/serving ficam fora do MVP"
+      ],
+      "expected_sources": [
+        "cutler/docs/architecture/SPEC.md#1-proposito-e-fronteiras"
+      ],
+      "corpus_group": "product_docs"
+    },
+    {
+      "id": "CUTLER-Q08",
+      "question": "Como Cutler decidirá entre RAG e busca lexical?",
+      "answer_status": "answerable",
+      "expected_answer_points": [
+        "RAG só deve ser adotado se uma avaliação representativa demonstrar ganho mensurável sobre busca lexical ou estruturada"
+      ],
+      "expected_sources": [
+        "cutler/docs/architecture/SPEC.md#2-conceitos-do-dominio",
+        "cutler/docs/architecture/DESIGN.md#3-principios-de-arquitetura"
+      ],
+      "corpus_group": "product_docs"
+    }
+  ],
+  "corpus_groups": {
+    "product_docs": [
+      "cutler/README.md",
+      "cutler/docs/architecture/SPEC.md",
+      "cutler/docs/architecture/DESIGN.md"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "approved",
+  "version": "v0.1.0-rc.1",
+  "release": "private-github-release",
+  "audience": "current-repository-collaborators",
+  "rights": "all-rights-reserved",
+  "approved_by": "PO",
+  "approved_on": "2026-12-13",
+  "files": [
+    {
+      "source": "cutler/docs/distribution/README-preview.md",
+      "destination": "cutler/README.md",
+      "sha256": "d860c253e1d27e7f5651b701550542317c9c9b07171e1932984e90098b557292"
+    },
+    {
+      "source": "cutler/cmd/cutler-search/main.go",
+      "destination": "cutler/cmd/cutler-search/main.go",
+      "sha256": "8b509fe1aca87a02290d63b28d4c0e457a337f262222aeb3a4ce2a65612d3c77"
+    },
+    {
+      "source": "cutler/cmd/cutler-search/main_test.go",
+      "destination": "cutler/cmd/cutler-search/main_test.go",
+      "sha256": "f8e05ca7d249d6f19955c7f4933b7907f2663d2bd758d3504e4bf9b4d791bb75"
+    },
+    {
+      "source": "cutler/docs/architecture/DESIGN.md",
+      "destination": "cutler/docs/architecture/DESIGN.md",
+      "sha256": "a9501a355656c9a68eba48688576cae9e94ff734a32b75435644783e3644cec1"
+    },
+    {
+      "source": "cutler/docs/architecture/SPEC.md",
+      "destination": "cutler/docs/architecture/SPEC.md",
+      "sha256": "574f4e7205150d260ce1574debf0c052f0c081a401ed979c7ae6c794058c4340"
+    },
+    {
+      "source": "cutler/docs/distribution/fixtures/product-intelligence-v1.json",
+      "destination": "cutler/docs/plan/fixtures/cutler-project-intelligence-v1.json",
+      "sha256": "174624d1be0bede4137e2716bc3312ce74be458c8af138b06efcdf77c5eaa398"
+    },
+    {
+      "source": "cutler/go.mod",
+      "destination": "cutler/go.mod",
+      "sha256": "278833eac9f51a140a5e3dbdc18e05c3677fc213b733ece2369700bb681e7c0d"
+    },
+    {
+      "source": "cutler/internal/search/search.go",
+      "destination": "cutler/internal/search/search.go",
+      "sha256": "2a3fa39e1cc0c3f23ace5432ef80f4883d02b040e120594f9e72d88f1a313120"
+    },
+    {
+      "source": "cutler/internal/search/search_test.go",
+      "destination": "cutler/internal/search/search_test.go",
+      "sha256": "eda409ab43d10157f440ac2d814d025ab43df8854689dda5c42f81335172ed8f"
+    }
+  ]
+}
