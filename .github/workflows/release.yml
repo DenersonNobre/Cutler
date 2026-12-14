@@ -1,0 +1,59 @@
+name: Release Cutler
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - goos: windows
+            goarch: amd64
+            ext: .exe
+            archive: zip
+          - goos: linux
+            goarch: amd64
+            ext: ""
+            archive: tar.gz
+          - goos: darwin
+            goarch: arm64
+            ext: ""
+            archive: tar.gz
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+      - name: Build binaries
+        working-directory: cutler
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          mkdir -p ../dist/cutler-${{ matrix.goos }}-${{ matrix.goarch }}
+          for cmd in cutler-search cutler-query cutler-mcp cutler-eval cutler-package cutler-learn; do
+            go build -o ../dist/cutler-${{ matrix.goos }}-${{ matrix.goarch }}/${cmd}${{ matrix.ext }} ./cmd/${cmd}
+          done
+          cp -r packs ../dist/cutler-${{ matrix.goos }}-${{ matrix.goarch }}/packs
+      - name: Package
+        working-directory: dist
+        run: |
+          if [ "${{ matrix.archive }}" = "zip" ]; then
+            zip -r cutler-${{ matrix.goos }}-${{ matrix.goarch }}.zip cutler-${{ matrix.goos }}-${{ matrix.goarch }}
+          else
+            tar -czf cutler-${{ matrix.goos }}-${{ matrix.goarch }}.tar.gz cutler-${{ matrix.goos }}-${{ matrix.goarch }}
+          fi
+      - name: Upload Release Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/cutler-${{ matrix.goos }}-${{ matrix.goarch }}.${{ matrix.archive }}
+            install.ps1
+            install.sh
