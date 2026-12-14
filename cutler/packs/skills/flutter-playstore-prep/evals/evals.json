@@ -1,0 +1,39 @@
+{
+  "skill_name": "flutter-playstore-prep",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to get my Flutter app ready for the Play Store — what do I need to do before I can upload it?",
+      "expected_output": "End-to-end prep flow: identifier triplet chosen before publishing since applicationId is immutable, upload keystore + key.properties + gradle signing wiring with a warned debug fallback, AAB build with a production --target, keytool signature check, targetSdk and closed-testing policy revalidation, analyze/test green.",
+      "assertions": [
+        "States applicationId is immutable after first publication and lists the 3 Android touchpoints plus iOS bundle-id",
+        "Requires upload keystore + key.properties gitignored, with backup of both",
+        "Requires keytool -printcert -jarfile verification showing the upload DN, not Android Debug",
+        "Requires the AAB build to point --target at the production entrypoint",
+        "Flags target API level and personal-account closed-testing rules as date-dependent, pointing to references/play-store-policies.md"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My app builds release fine but Play rejected it saying the upload certificate doesn't match. What's wrong?",
+      "expected_output": "Release was signed with debug keys because key.properties is absent (or the gradle wiring falls back silently); diagnose with keytool on the AAB, wire signingConfigs.release with an explicit warned fallback, and regenerate via the keystore script.",
+      "assertions": [
+        "Explains the silent debug-signing fallback when key.properties is missing",
+        "Uses keytool -printcert -jarfile on the AAB as the diagnostic",
+        "Preserves a warned debug fallback for fresh clones instead of hard-failing the build",
+        "Warns the keystore/secret must never be committed (gitignore)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "keytool aborts with Invalid keyword \"SP\" when I generate my upload keystore, and flutter build appbundle says Target file \"lib\\main.dart\" not found. How do I fix both?",
+      "expected_output": "The dname must use ST= (state) not SP= and stay ASCII-only (key.properties is ISO-8859-1); the repo has no lib/main.dart, so the AAB build needs --target pointing at the production entrypoint, via the project's pinned SDK wrapper.",
+      "assertions": [
+        "Names ST= as the legal keytool keyword replacing SP=",
+        "Requires an ASCII-only dname (key.properties is read as ISO-8859-1)",
+        "Explains --target=<production entrypoint> is mandatory without lib/main.dart",
+        "Keeps the build command on the project's pinned SDK wrapper (puro flutter)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "skill_name": "find-skills",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I need a skill for working with databases. How do I find one?",
+      "expected_output": "Steps to search available skills, check descriptions, install relevant skills.",
+      "assertions": [
+        "Mentions skill search process",
+        "Explains how to check descriptions",
+        "Provides installation steps",
+        "References available skills list"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Is there a skill for React testing with Vitest?",
+      "expected_output": "Search process for testing skills, check if react-testing or vitest skill exists, installation steps.",
+      "assertions": [
+        "Searches for testing skills",
+        "Checks for React/Vitest specific skills",
+        "Provides installation command",
+        "Mentions skill directory structure"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I install a new skill in my agent environment?",
+      "expected_output": "Steps to download skill, place in skills directory, configure in agent settings.",
+      "assertions": [
+        "Explains skill directory location",
+        "Provides copy/install steps",
+        "Mentions configuration requirements",
+        "References agentskills.io for structure"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "skill_name": "gemini-fast-api",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Preciso de uma resposta rápida do Gemini para testar se a API key está funcionando. Como faço?",
+      "expected_output": "Comando para chamar gemini-fast com pergunta teste, verificação de resposta não vazia, diagnóstico de API key.",
+      "assertions": [
+        "Usa gemini-fast ou script gemini-fast.ps1",
+        "Menciona script test-gemini-api.ps1 para diagnóstico",
+        "Inclui verificação de API key (GEMINI_API_KEY)",
+        "Inclui tratamento de erro para resposta vazia"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The Gemini CLI is taking 16 seconds to respond. I need something faster for my agent pipeline.",
+      "expected_output": "Recommendation to use gemini-fast API instead of CLI, with PowerShell function or script invocation, explanation of ~1s vs ~16s difference.",
+      "assertions": [
+        "Recommends gemini-fast over CLI",
+        "Mentions ~1s vs ~16s performance difference",
+        "Provides PowerShell function or script path",
+        "Explains limitation: no tools/MCP, no history"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I'm getting empty responses from the Gemini API. What could be wrong?",
+      "expected_output": "Diagnostic steps: check GEMINI_API_KEY in Machine scope (not User scope), verify model name, check rate limits, test with curl.",
+      "assertions": [
+        "Mentions Machine vs User scope for API key",
+        "Suggests checking model name validity",
+        "Mentions rate limits (HTTP 429)",
+        "Provides diagnostic command or script"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Quando devo usar gemini-fast vs o CLI do Gemini?",
+      "expected_output": "Decision table: gemini-fast for fast responses, no tools, no history; CLI for tools/MCP, multi-turn, GEMINI.md rules.",
+      "assertions": [
+        "Provides decision criteria for fast vs CLI",
+        "Mentions tools/MCP as CLI advantage",
+        "Mentions response time as fast advantage",
+        "Lists limitations of each approach"
+      ]
+    }
+  ]
+}

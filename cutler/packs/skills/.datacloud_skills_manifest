@@ -1,0 +1,107 @@
+{
+  "bundleChecksum": "d751b326aa8bc17fa1162c336ed2a2e4885e0c3d9bbb7a80fe08a21e20873073",
+  "skills": {
+    "accidental-data-loss-prevention": {
+      "status": "installed",
+      "checksum": "b8f858f8143114ed9189b29ea8af1672378d66db3b8c92c5ec1b23712141ef1b"
+    },
+    "bigquery-data-transfer-service": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "bigquery-sql": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "building-data-apps": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "data-autocleaning": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "dataform-bigquery": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "dbt-bigquery": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "discovering-gcp-data-assets": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "enforcing-resource-attribution": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "gcp-data-pipelines": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "gcp-dataflow": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "gcp-pipeline-orchestration": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "gcp-pipeline-resource-provisioning": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "gcp-spark": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "gcp-spark-troubleshooting": {
+      "status": "installed",
+      "checksum": "3a8ad08b64216d8ee95e146ebaaadc9d55c9dbb148d6b83d57deaf06c6c642c0"
+    },
+    "google-cloud-auth-verification": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "managing-python-dependencies": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "ml-best-practices": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "notebook-guidance": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "schema-mapping": {
+      "status": "uninstalled",
+      "checksum": "",
+      "disabled": true
+    },
+    "skill-repair": {
+      "status": "installed",
+      "checksum": "276efcab0cdeb25cb412644bcf0fd5fb827f4873b44a6ba24f4e49e035d25c3e"
+    }
+  }
+}

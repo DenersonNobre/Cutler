@@ -1,0 +1,49 @@
+{
+  "skill_name": "express-sequelize-vsa",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I structure a new feature in my Express app with Sequelize using VSA architecture?",
+      "expected_output": "VSA structure: Feature directory with Dto, Handler, Port, Adapter, Endpoint files. CQRS separation for queries.",
+      "assertions": [
+        "Mentions VSA directory structure",
+        "Lists required files (Dto, Handler, Port, Adapter, Endpoint)",
+        "Mentions CQRS for queries",
+        "Provides example directory layout"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My Sequelize model is returning null for relations. How do I fix eager loading?",
+      "expected_output": "Include option in findOne/findAll, nested include syntax, mention of N+1 problem.",
+      "assertions": [
+        "Explains include option",
+        "Provides nested include syntax",
+        "Mentions N+1 problem",
+        "Shows model definition with association"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I handle validation in an Express route with Sequelize?",
+      "expected_output": "DTO validation with class-validator, middleware pattern, Sequelize model validation separation.",
+      "assertions": [
+        "Mentions class-validator decorators",
+        "Explains DTO vs model validation",
+        "Provides middleware pattern",
+        "Shows validation error handling"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Express + Sequelize + Vitest: how do I set up testing for a new feature?",
+      "expected_output": "Unit tests with fakes, contract tests with real adapter, integration tests with test DB.",
+      "assertions": [
+        "Mentions unit tests with fakes",
+        "Mentions contract tests",
+        "Mentions integration tests",
+        "Provides test file structure"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "skill_name": "engine-rules",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "What governance rules apply to this project? How do I know if my code follows the standards?",
+      "expected_output": "Explanation of engine-rules governance matrix, severity levels, timing, verification types, and checklists.",
+      "assertions": [
+        "Mentions governance matrix",
+        "Explains severity levels",
+        "References pre/during/post execution checklists",
+        "Mentions verification types"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need to add a new feature to the engine. What rules must I follow?",
+      "expected_output": "Checklist from engine-rules: pre-execution (requirements), during (code standards), post (verification).",
+      "assertions": [
+        "Provides pre-execution checklist",
+        "Provides during-execution checklist",
+        "Provides post-execution checklist",
+        "References severity levels"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I verify my code change meets the engine's quality standards?",
+      "expected_output": "Verification process: run tests, lint, typecheck, check against governance matrix, report results.",
+      "assertions": [
+        "Mentions test execution",
+        "Mentions lint/typecheck",
+        "References governance matrix verification",
+        "Provides reporting format"
+      ]
+    }
+  ]
+}

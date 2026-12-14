@@ -1,0 +1,38 @@
+{
+  "skill_name": "llm-pipeline-orchestration",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I build a multi-agent LLM pipeline with parallel execution and consensus?",
+      "expected_output": "Session-based orchestration, parallel then sequential turns, cross-reaction, consensus signals.",
+      "assertions": [
+        "Mentions session-based orchestration",
+        "Explains parallel execution",
+        "Shows consensus signals",
+        "Provides cross-reaction pattern"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My LLM pipeline is stalling during provider calls. How do I detect and handle stalls?",
+      "expected_output": "Stall detection with timeout, provider failover, retry with backoff, cost control.",
+      "assertions": [
+        "Mentions stall detection",
+        "Explains timeout mechanism",
+        "Shows provider failover",
+        "Provides retry strategy"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I implement checkpoint/resume in an LLM pipeline?",
+      "expected_output": "SQLite state storage, atomic artifact packaging, evidence injection, cooperative cancellation.",
+      "assertions": [
+        "Mentions SQLite state storage",
+        "Explains checkpoint mechanism",
+        "Shows resume strategy",
+        "Provides atomic packaging"
+      ]
+    }
+  ]
+}

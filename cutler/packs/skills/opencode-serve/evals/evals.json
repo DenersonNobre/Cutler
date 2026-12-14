@@ -1,0 +1,71 @@
+{
+  "skill_name": "opencode-serve",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm getting a 400 error with 'Expected object | null, got []' when calling the opencode API. What's wrong?",
+      "expected_output": "Diagnosis: tools field is an array [] instead of an object. Fix: use tools: {\"bash\": true} or omit the field entirely.",
+      "assertions": [
+        "Identifies tools array as cause of 400",
+        "Recommends object format {\"bash\": true}",
+        "Mentions omitting tools as alternative",
+        "Provides example of correct payload"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My LLM pipeline is stalling for 3-5 minutes before returning a 500 error. What's happening?",
+      "expected_output": "Explanation: rate-limit from external provider (zen free tier). Server holds connection while retrying internally. Not a client bug. Use --max-time in curl for testing.",
+      "assertions": [
+        "Identifies external rate-limit as cause",
+        "Explains server holds connection during retry",
+        "States it's not a client bug",
+        "Recommends --max-time for testing"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I send a system prompt with the opencode API?",
+      "expected_output": "No native system prompt support. Workaround: merge system prompt into first user turn as f\"{system}\\n\\n{turn}\". Never use the system field.",
+      "assertions": [
+        "States no native system prompt support",
+        "Recommends merging into first user turn",
+        "Provides code example",
+        "Warns against using system field"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "My model keeps using the wrong provider. I specified zen/deepseek but it's using the default. What's wrong?",
+      "expected_output": "modelID doesn't accept provider prefix. Use separate providerID and modelID fields. Never omit model field.",
+      "assertions": [
+        "Identifies provider prefix as wrong format",
+        "Recommends separate providerID and modelID",
+        "Warns against omitting model field",
+        "Provides correct format example"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "The model is outputting XML tool calls and thinking annotations in the response text. How do I clean this up?",
+      "expected_output": "Tool calls leak even with deny-all. Strip with 3 regex patterns: XML blocks, annotations, parenthesized args.",
+      "assertions": [
+        "Explains tool calls leak with deny-all",
+        "Provides XML block regex",
+        "Provides annotation regex",
+        "Provides parenthesized args regex"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "POST /session is returning 500 UnknownError but GET /session works fine. What's wrong?",
+      "expected_output": "DB corruption: project_id invalid in opencode.db. Fix: restart opencode serve to recalculate directory hash.",
+      "assertions": [
+        "Identifies DB corruption as cause",
+        "Explains project_id mismatch",
+        "Recommends restarting opencode serve",
+        "Provides DB inspection command"
+      ]
+    }
+  ]
+}

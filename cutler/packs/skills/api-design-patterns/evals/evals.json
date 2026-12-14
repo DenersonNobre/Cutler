@@ -1,0 +1,49 @@
+{
+  "skill_name": "api-design-patterns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I design RESTful resources with proper naming conventions?",
+      "expected_output": "Use plural nouns, nested resources for relationships, actions for non-REST operations.",
+      "assertions": [
+        "Explains plural noun convention",
+        "Shows nested resources",
+        "Provides action examples",
+        "Lists HTTP methods"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I implement pagination in my API?",
+      "expected_output": "Use offset-based (page/limit) or cursor-based pagination, include metadata in response.",
+      "assertions": [
+        "Shows offset-based pattern",
+        "Shows cursor-based pattern",
+        "Explains metadata response",
+        "Mentions when to use each"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I standardize error responses across my API?",
+      "expected_output": "Use consistent error format with code, message, and details. Map HTTP status codes appropriately.",
+      "assertions": [
+        "Shows error response format",
+        "Maps status codes to use cases",
+        "Provides framework examples",
+        "Mentions validation errors"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How do I version my API without breaking existing clients?",
+      "expected_output": "Use URL path versioning (/v1/, /v2/), header versioning, or query parameter versioning.",
+      "assertions": [
+        "Lists versioning strategies",
+        "Explains URL path versioning",
+        "Mentions backward compatibility",
+        "Provides migration strategy"
+      ]
+    }
+  ]
+}

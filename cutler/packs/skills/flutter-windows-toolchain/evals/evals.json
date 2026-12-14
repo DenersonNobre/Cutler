@@ -1,0 +1,67 @@
+{
+  "skill_name": "flutter-windows-toolchain",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "flutter doctor shows [X] Visual Studio - develop Windows apps on my Windows machine. I don't want the IDE installed and I don't want anything slowing down my boot. Get it green.",
+      "expected_output": "Derives the exact requirement by reading the validator source instead of the docs (vswhere -requires = one workload + Component.VC.Tools.x86.x64 + Component.VC.CMake.Project), installs Microsoft.VisualStudio.2022.BuildTools with explicit --add for each component and no --includeRecommended and no IDE, verifies by mirroring the validator's own query (isComplete / isLaunchable / rebootRequired empty), proves capability with a real windows build, and measures the boot/RAM auto-start delta before/after, reporting disk cost separately from boot cost.",
+      "assertions": [
+        "Reads the validator source (visual_studio.dart: _requiredWorkloads / _requiredComponents / _visualStudioDetails) rather than trusting the doctor message or vendor docs",
+        "Installs Microsoft.VisualStudio.2022.BuildTools, never the Community/IDE product",
+        "Uses explicit --add for Workload.VCTools + VC.Tools.x86.x64 + VC.CMake.Project and omits --includeRecommended",
+        "Runs the mirror vswhere query and requires isComplete=True, isLaunchable=True and rebootRequired empty",
+        "Runs a capability proof (puro flutter build windows --debug -> Built ...runner\\Debug\\<app>.exe) and does not treat the doctor text as proof",
+        "Measures the 4 auto-start mechanisms before/after and reports disk GB separately from boot/RAM (0 services set to Automatic, 0 tasks, 0 Startup items, 0 Run keys)",
+        "Never fakes the check (no vswhere stub, no hand-written registry key)"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "If I install the Visual Studio Build Tools just to make flutter doctor green, is that going to slow down my Windows boot or eat my RAM?",
+      "expected_output": "Explains that the two axes are independent: the toolchain costs disk (~6.4 GB measured) and zero boot/RAM, because Windows has exactly four auto-start mechanisms that can be enumerated, and a before/after delta proves the boot footprint without rebooting. Notes that a new service in Manual/Stopped is expected and does not load at boot, and that cl.exe/link.exe are on-demand.",
+      "assertions": [
+        "Names the four auto-start mechanisms (Automatic services, scheduled tasks, Startup folder, Run keys) as the enumerable proof of boot footprint",
+        "States that no reboot is needed to prove it, and explains why enumeration suffices",
+        "Reports the measured disk cost (~6.4 GB) as the real trade-off, not RAM",
+        "Explains that a new service in Manual/Stopped (e.g. VSStandardCollectorService150) does not load at boot and is not a failure",
+        "Mentions that RAM-free deltas of a few MB between snapshots are noise, not toolchain footprint"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The doctor says Visual Studio is fine but I'm not sure it's really working. How do I know the check isn't lying to me?",
+      "expected_output": "Points out that the check validates presence of a product plus a component set and says nothing about capability, so it must be cross-checked: the mirror vswhere query with isComplete/isLaunchable/rebootRequired, the Windows SDK present on disk with Include/ folders, and an end-to-end build that actually produces a Windows binary.",
+      "assertions": [
+        "States that the check measures declaration/component presence, not build capability",
+        "Runs the mirror vswhere query and inspects isComplete, isLaunchable and rebootRequired",
+        "Checks the Windows SDK both in the registry and on disk (Include/ present)",
+        "Requires an end-to-end build producing the .exe as the capability proof",
+        "Rejects faking the check (stub vswhere / registry key) as worse than an honest red"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "I installed the C++ workload with winget but flutter doctor still shows the Visual Studio check red. What did I miss?",
+      "expected_output": "Explains that the workload alone pulls only its Required components while the validator requires two Recommended components explicitly (Component.VC.Tools.x86.x64 and Component.VC.CMake.Project), so they must be passed with --add; also flags the naming trap (Component.Windows10SDK is the Universal CRT, not the SDK).",
+      "assertions": [
+        "States the workload alone brings only Required components and does not satisfy vswhere -requires",
+        "Names the two components that must be added explicitly (VC.Tools.x86.x64 and VC.CMake.Project)",
+        "Distinguishes Workload.NativeDesktop (IDE) from Workload.VCTools (Build Tools) and that the validator accepts either",
+        "Warns that Component.Windows10SDK is the Universal CRT, not the Windows SDK",
+        "Explains that --override replaces the manifest switches, so the full --add list must be passed on the command line"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "How do I completely undo the VS Build Tools + Windows SDK install if I change my mind?",
+      "expected_output": "Gives the ordered, evidence-gated removal path: uninstall the Windows SDK via its own umbrella bootstrapper (product uninstall does not remove the dozens of independent SDK MSIs), then uninstall the Build Tools product, audit ARP entries by InstallDate/DisplayVersion in both HKLM and Wow6432Node to prove completeness, and clean ProgramData\\Package Cache only per-product by matching the ARP product code.",
+      "assertions": [
+        "States the product uninstall does NOT remove the Windows SDK and that the SDK umbrella must be removed first",
+        "Uses the product's own uninstaller (setup.exe uninstall --installPath ... --quiet --norestart) rather than deleting folders",
+        "Audits ARP entries (HKLM and Wow6432Node) counting before/after as the completeness proof",
+        "Gates ProgramData\\Package Cache cleanup by matching each entry's product code against ARP, because the folder is shared with other products",
+        "Notes that the whole cycle requires elevation (elevated bootstrapper)"
+      ]
+    }
+  ]
+}

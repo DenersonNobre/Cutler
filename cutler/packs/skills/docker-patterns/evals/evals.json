@@ -1,0 +1,49 @@
+{
+  "skill_name": "docker-patterns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I optimize my Dockerfile for faster builds and smaller images?",
+      "expected_output": "Use multi-stage builds, cache dependencies layer, use alpine images, minimize layers.",
+      "assertions": [
+        "Explains multi-stage builds",
+        "Shows dependency caching pattern",
+        "Recommends alpine images",
+        "Provides before/after comparison"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I set up docker-compose for local development with hot reload?",
+      "expected_output": "Mount source code as volume, use nodemon or similar, exclude node_modules.",
+      "assertions": [
+        "Shows volume mount for source",
+        "Mentions hot reload tool",
+        "Excludes node_modules from mount",
+        "Provides complete compose example"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My container keeps restarting. How do I diagnose the issue?",
+      "expected_output": "Check docker logs, verify health check, inspect entrypoint, check environment variables.",
+      "assertions": [
+        "Shows docker logs command",
+        "Explains health check debugging",
+        "Mentions entrypoint verification",
+        "Lists common causes"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How do I configure health checks in Docker Compose?",
+      "expected_output": "Add healthcheck with test command, interval, timeout, start_period, and retries.",
+      "assertions": [
+        "Shows healthcheck syntax",
+        "Explains each parameter",
+        "Provides example for web service",
+        "Mentions depends_on with condition"
+      ]
+    }
+  ]
+}

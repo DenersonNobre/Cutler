@@ -1,0 +1,72 @@
+{
+  "skill_name": "lazarus-ide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My Lazarus project fails to build from the command line using lazbuild. It says 'lazbuild: Can't find compiler: fpc.exe'. How do I fix this and run a headless build?",
+      "expected_output": "Ensure FPC binary directory (e.g. fpc/<ver>/bin/<target>) is added to PATH, then run lazbuild with --build-all and optional --build-mode.",
+      "assertions": [
+        "Mentions adding FPC bin directory to PATH",
+        "Provides lazbuild command line example",
+        "Mentions --build-mode or -B/--build-all flag",
+        "Explains why lazbuild requires fpc.exe in PATH"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I set up a .gitignore for a Lazarus / Free Pascal project?",
+      "expected_output": "Comprehensive .gitignore covering *.lps, *.compiled, lib/, backup/, *.ppu, *.o, *.dbg, *.map, and build output directories.",
+      "assertions": [
+        "Includes *.lps (session file)",
+        "Includes backup/ or *.bak",
+        "Includes compiled units and objects (*.ppu, *.o, lib/)",
+        "Includes *.compiled",
+        "Excludes .lpi, .lpr, and .lpk from ignore"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "In Lazarus, what encoding should my Pascal source files (.pas, .lfm, .lpr) use? How does it differ from Delphi?",
+      "expected_output": "Lazarus and LCL strictly use UTF-8 (with BOM or without BOM), whereas Delphi historically uses ANSI (Windows-1252). Never save Lazarus files as ANSI.",
+      "assertions": [
+        "Identifies UTF-8 as the required standard for Lazarus",
+        "Contrasts Lazarus UTF-8 with Delphi's ANSI-1252",
+        "Mentions potential mojibake or U+FFFD corruption if saved as ANSI",
+        "Explains LCL strings expect UTF-8"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "My Lazarus GUI application compiles fine, but crashes immediately at startup with 'TGApplication: No widgetset found'. What is wrong?",
+      "expected_output": "The 'Interfaces' unit must be declared as the first unit in the uses clause of the main .lpr file.",
+      "assertions": [
+        "Identifies missing or incorrectly placed Interfaces unit",
+        "Explains Interfaces must be the first unit in the .lpr uses clause",
+        "Explains Interfaces initializes the LCL widgetset",
+        "Warns against placing other visual units before Interfaces"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "What is the difference between {$mode objfpc} and {$mode delphi} in Free Pascal regarding method pointers and generics?",
+      "expected_output": "In {$mode objfpc}, method pointer assignment requires the @ operator (@MyHandler) and generics require 'generic' and 'specialize'. In {$mode delphi}, @ is omitted and generics use standard Delphi syntax.",
+      "assertions": [
+        "Explains that {$mode objfpc} requires the @ operator for event handlers",
+        "Explains generic/specialize syntax in {$mode objfpc}",
+        "Explains {$mode delphi} syntax compatibility with Delphi",
+        "Mentions {$H+} directive for long strings"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Does Lazarus have an official LSP server like Delphi does with DelphiLSP? How do I set up LSP for a Lazarus project in OpenCode or VS Code?",
+      "expected_output": "Lazarus uses CodeTools internally and lacks a bundled LSP binary. The community LSP is pascal-language-server (pasls), which wraps CodeTools. It can be configured in opencode.json pointing to pasls.exe with environment variables PP, FPCDIR, and LAZARUSDIR.",
+      "assertions": [
+        "Explains Lazarus uses CodeTools internally and lacks a native bundled LSP",
+        "Identifies pascal-language-server (pasls) as the standard community LSP",
+        "Explains pasls wraps CodeTools",
+        "Mentions environment variables or configuration for pasls"
+      ]
+    }
+  ]
+}

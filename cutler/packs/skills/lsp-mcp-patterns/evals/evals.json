@@ -1,0 +1,49 @@
+{
+  "skill_name": "lsp-mcp-patterns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I configure LSP servers in opencode for TypeScript and Python?",
+      "expected_output": "Set lsp: true in opencode.json or configure individual servers with command and extensions.",
+      "assertions": [
+        "Shows lsp: true configuration",
+        "Explains individual server config",
+        "Lists built-in LSP servers",
+        "Mentions custom LSP server option"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I set up MCP servers in Gemini CLI for GitHub and PostgreSQL?",
+      "expected_output": "Configure mcpServers in settings.json with command, args, and env for each server.",
+      "assertions": [
+        "Shows mcpServers configuration",
+        "Explains transport types (stdio/SSE/HTTP)",
+        "Mentions gemini mcp CLI commands",
+        "Lists environment variable usage"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Gemini CLI doesn't have native LSP support. How do I get LSP diagnostics?",
+      "expected_output": "Use lsp-tools-mcp bridge to expose LSP as MCP server, or run linters as proxy tools.",
+      "assertions": [
+        "Explains lsp-tools-mcp bridge",
+        "Shows bridge configuration",
+        "Mentions alternative (linter proxy)",
+        "Lists exposed LSP tools"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "My MCP server shows as DISCONNECTED. How do I debug this?",
+      "expected_output": "Check config syntax, test command manually, verify env vars, check logs.",
+      "assertions": [
+        "Lists debugging steps",
+        "Shows how to test command manually",
+        "Mentions checking env vars",
+        "Explains log verification"
+      ]
+    }
+  ]
+}

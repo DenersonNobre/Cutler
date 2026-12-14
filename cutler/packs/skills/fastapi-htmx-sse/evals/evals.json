@@ -1,0 +1,49 @@
+{
+  "skill_name": "fastapi-htmx-sse",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I implement server-sent events in FastAPI with HTMX?",
+      "expected_output": "StreamingResponse with data: format, EventSource GET-only constraint, HTMX SSE extension.",
+      "assertions": [
+        "Mentions StreamingResponse",
+        "Explains data: format",
+        "Mentions EventSource GET-only",
+        "References HTMX SSE extension"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My SSE stream stops after a few seconds. What's wrong?",
+      "expected_output": "CancelledError handling, to_thread for blocking operations, keepalive mechanism.",
+      "assertions": [
+        "Mentions CancelledError",
+        "Explains to_thread for blocking",
+        "Mentions keepalive/heartbeat",
+        "Provides error handling pattern"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I use Jinja2 templates with HTMX partials in FastAPI?",
+      "expected_output": "HX-Request header check, partial vs full page response, cache_size=0 for development.",
+      "assertions": [
+        "Mentions HX-Request header",
+        "Explains partial response",
+        "Mentions cache_size=0",
+        "Provides template example"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How do I test an SSE endpoint in FastAPI?",
+      "expected_output": "Fake backend service, deterministic event sequences, Playwright E2E testing.",
+      "assertions": [
+        "Mentions fake backend",
+        "Explains deterministic events",
+        "References Playwright",
+        "Provides test structure"
+      ]
+    }
+  ]
+}

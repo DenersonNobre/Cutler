@@ -1,0 +1,9 @@
+# Tópico: Markdown / markdownlint
+
+- **MD022 (blanks-around-headings)**: títulos devem ser cercados por linhas em branco. Na prática, sempre deixe uma linha em branco após `#`, `##`, etc. antes de lista, bloco de código, citação ou parágrafo.
+- **MD032 (blanks-around-lists)**: listas devem ser cercadas por linhas em branco. Separe o início/fim da lista do texto, título ou bloco adjacente com uma linha em branco.
+- **MD031 (blanks-around-fences)**: blocos de código cercados (```/~~~) devem ser envolvidos por linhas em branco, inclusive quando vêm logo após texto/título ou antes de uma lista.
+- **MD047 (single-trailing-newline)**: arquivo deve terminar com exatamente uma quebra de linha final. Ausência de newline final dispara o aviso e pode gerar diffs ruidosos em edições futuras.
+- **MD060 (table-column-style)**: o estilo de espaçamento dos pipes em tabelas depende da configuração do linter (ex.: `compact`/`aligned`). A linha separadora `|---|---|` pode violar regras que exigem espaços; `| --- | --- | --- |` é amplamente compatível. Em caso de dúvida, alinhe ao estilo já usado no arquivo/projeto ou à configuração do markdownlint.
+- **CR órfão / gate-docs R7 (corrupção de escape)**: `CR` não seguido de `LF` (0x0D órfão) dispara `gate-docs reality` R7 (`Caractere de controle no lugar de letra, CR orfao ou TAB no meio de palavra`). Aparece com frequência como `\r` final solto em arquivo escrito por tool no Windows. **Fix**: remover apenas o byte órfão (preservar CRLF legítimos); verificar com scan de bytes, não pela renderização. **Prevenção**: após escrever `.md` por automação, varrer por `0x0D` não seguido de `0x0A` antes do commit.
+- **Correção em lote**: ao ajustar um documento, verifique sistematicamente todos os títulos, listas, fences e tabelas — o mesmo padrão de violação costuma se repetir em várias seções.

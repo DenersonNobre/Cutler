@@ -1,0 +1,49 @@
+{
+  "skill_name": "python-patterns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I use async/await effectively in Python for I/O-bound tasks?",
+      "expected_output": "Use asyncio for concurrent execution, aiohttp for HTTP, asyncio.gather for parallel tasks.",
+      "assertions": [
+        "Shows async/await syntax",
+        "Explains asyncio.gather for concurrency",
+        "Mentions aiohttp for HTTP",
+        "Provides error handling pattern"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I use dataclasses effectively in Python?",
+      "expected_output": "Use @dataclass decorator, __post_init__ for validation, frozen=True for immutability.",
+      "assertions": [
+        "Shows @dataclass usage",
+        "Explains __post_init__",
+        "Mentions frozen=True",
+        "Provides method examples"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I create context managers for resource management?",
+      "expected_output": "Use @contextmanager decorator with yield, try/finally for cleanup, asynccontextmanager for async.",
+      "assertions": [
+        "Shows @contextmanager pattern",
+        "Explains try/finally cleanup",
+        "Mentions asynccontextmanager",
+        "Provides real-world example"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How do I configure a modern Python project with pyproject.toml?",
+      "expected_output": "Use pyproject.toml for dependencies, tool configs (ruff, mypy), and build system.",
+      "assertions": [
+        "Shows pyproject.toml structure",
+        "Lists common tool configs",
+        "Explains dependencies format",
+        "Mentions modern Python practices"
+      ]
+    }
+  ]
+}

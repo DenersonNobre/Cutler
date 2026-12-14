@@ -1,0 +1,49 @@
+{
+  "skill_name": "flutter-getx",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I set up GetX state management in my Flutter app?",
+      "expected_output": "GetXController setup, Obx widgets, binding pattern, dependency injection.",
+      "assertions": [
+        "Mentions GetXController",
+        "Explains Obx widgets",
+        "Provides binding pattern",
+        "Shows dependency injection"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My GetX route navigation isn't working. What's wrong?",
+      "expected_output": "GetMaterialApp setup, route definition, navigation syntax, named routes.",
+      "assertions": [
+        "Mentions GetMaterialApp",
+        "Explains route definition",
+        "Provides navigation syntax",
+        "Shows named routes pattern"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I handle dependency injection with GetX?",
+      "expected_output": "Get.put(), Get.lazyPut(), Get.find(), bindings pattern.",
+      "assertions": [
+        "Mentions Get.put()",
+        "Explains Get.lazyPut()",
+        "Shows Get.find()",
+        "Provides bindings pattern"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How do I test GetX controllers in Flutter?",
+      "expected_output": "Unit tests with mocked dependencies, widget tests with GetX binding, integration tests.",
+      "assertions": [
+        "Mentions unit testing",
+        "Explains widget testing with GetX",
+        "Provides test setup pattern",
+        "Shows mock dependencies"
+      ]
+    }
+  ]
+}

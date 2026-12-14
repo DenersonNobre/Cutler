@@ -1,0 +1,49 @@
+{
+  "skill_name": "relational-db-patterns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I set up connection pooling for a FastAPI app with PostgreSQL?",
+      "expected_output": "Use asyncpg pool with min_size/max_size, or SQLAlchemy with pool_size/max_overflow, pool_pre_ping=True.",
+      "assertions": [
+        "Mentions asyncpg pool or SQLAlchemy pool",
+        "Shows pool_size configuration",
+        "Mentions pool_pre_ping for health check",
+        "Provides example connection code"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I'm getting 'deadlock detected' errors in my multi-table transaction. How do I fix this?",
+      "expected_output": "Ensure consistent table access order across all queries, reduce transaction scope, add proper indexes.",
+      "assertions": [
+        "Explains consistent table access order",
+        "Mentions reducing transaction scope",
+        "Recommends adding indexes",
+        "Provides code example"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I create idempotent database migrations?",
+      "expected_output": "Use CREATE TABLE IF NOT EXISTS, version tracking table, conditional column additions.",
+      "assertions": [
+        "Mentions IF NOT EXISTS",
+        "Shows version tracking pattern",
+        "Explains conditional migrations",
+        "Provides SQL examples"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "When should I add indexes to my database tables?",
+      "expected_output": "Index foreign keys, WHERE clauses, ORDER BY columns. Avoid indexing small tables, low-selectivity columns, or frequently updated columns.",
+      "assertions": [
+        "Lists columns to index (FK, WHERE, ORDER BY)",
+        "Lists when NOT to index",
+        "Mentions index types (B-tree, partial, composite)",
+        "Provides CREATE INDEX syntax"
+      ]
+    }
+  ]
+}

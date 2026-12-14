@@ -1,0 +1,49 @@
+{
+  "skill_name": "postgresql-patterns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I query JSONB data in PostgreSQL efficiently?",
+      "expected_output": "Use containment (@>), existence (?), path access (->, ->>), create GIN index for performance.",
+      "assertions": [
+        "Explains JSONB operators (@>, ?, ->, ->>)",
+        "Mentions GIN index for JSONB",
+        "Provides query examples",
+        "Covers update operations"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I implement Row Level Security in PostgreSQL for multi-tenant app?",
+      "expected_output": "Enable RLS on table, create policies using current_setting(), SET user context before queries.",
+      "assertions": [
+        "Shows ALTER TABLE ENABLE ROW LEVEL SECURITY",
+        "Creates policy with USING clause",
+        "Explains how to SET user context",
+        "Mentions admin bypass policy"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My PostgreSQL queries are slow. How do I diagnose and fix them?",
+      "expected_output": "Use EXPLAIN ANALYZE, check pg_stat_user_indexes for unused indexes, run VACUUM ANALYZE.",
+      "assertions": [
+        "Explains EXPLAIN ANALYZE usage",
+        "Mentions pg_stat_user_indexes",
+        "Recommends VACUUM ANALYZE",
+        "Shows how to identify slow queries"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How do I set up PostgreSQL in Docker with initialization scripts?",
+      "expected_output": "Mount ./init to /docker-entrypoint-initdb.d, create SQL files for extensions and schema.",
+      "assertions": [
+        "Shows volume mount for init scripts",
+        "Provides example init SQL files",
+        "Mentions alphabetical order of execution",
+        "Shows environment variables for DB/user"
+      ]
+    }
+  ]
+}

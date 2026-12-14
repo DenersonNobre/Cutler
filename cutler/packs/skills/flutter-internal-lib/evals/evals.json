@@ -1,0 +1,38 @@
+{
+  "skill_name": "flutter-internal-lib",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I consume an internal Dart library from a separate repo in my Flutter app?",
+      "expected_output": "git dependency with tag_pattern v{{version}} and ^0.x.y constraint, pubspec.lock committed alongside pubspec.yaml, no path: dependency.",
+      "assertions": [
+        "Shows git url + tag_pattern: v{{version}} block",
+        "Declares version ^0.x.y caret constraint",
+        "Requires committing pubspec.lock together with pubspec.yaml",
+        "Forbids persistent path: / workspace membership for the lib"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The resolved-ref in my pubspec.lock does not match what git ls-remote shows for the release tag. Is my lock corrupt?",
+      "expected_output": "Not necessarily - resolved-ref stores the annotated tag OBJECT sha; compare against the non-peeled refs/tags/vX line, not the peeled ^{} line.",
+      "assertions": [
+        "Explains annotated tag object sha vs peeled commit sha",
+        "Points to the non-peeled ls-remote line as the correct comparison",
+        "Mentions scripts/check-tag-identity.ps1 as the gate",
+        "Notes tag immutability (fix-forward, never force-tag)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I cut a release of our internal Flutter library that is consumed by two apps?",
+      "expected_output": "melos single-package versioning from main with versionPrivatePackages: true, local tag validated by a real consumer via offline override, then push tag.",
+      "assertions": [
+        "Requires melos version with versionPrivatePackages: true",
+        "First tag created manually before melos version works",
+        "Consumer-verifier step: validate local tag in an app via override before push",
+        "Breaking change pre-1.0 bumps minor and consumers edit the constraint manually"
+      ]
+    }
+  ]
+}

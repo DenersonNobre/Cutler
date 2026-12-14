@@ -1,0 +1,38 @@
+{
+  "skill_name": "flutter-pub-workspace",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I set up a monorepo with multiple Flutter packages using pub workspaces?",
+      "expected_output": "Root pubspec.yaml with workspace members, shared dependencies, resolution strategy.",
+      "assertions": [
+        "Mentions root pubspec.yaml",
+        "Explains workspace members",
+        "Shows shared dependencies pattern",
+        "Provides resolution strategy"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My Flutter packages aren't resolving cross-member dependencies. What's wrong?",
+      "expected_output": "Check pubspec.yaml workspace declaration, ensure correct package names, run pub get.",
+      "assertions": [
+        "Checks workspace declaration",
+        "Verifies package names",
+        "Provides pub get command",
+        "Mentions resolution issues"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I pin the Flutter SDK version in a pub workspace?",
+      "expected_output": "Use Puro for version pinning, .puro.json configuration, SDK path setup.",
+      "assertions": [
+        "Mentions Puro for version pinning",
+        "Shows .puro.json configuration",
+        "Explains SDK path setup",
+        "Provides version management approach"
+      ]
+    }
+  ]
+}

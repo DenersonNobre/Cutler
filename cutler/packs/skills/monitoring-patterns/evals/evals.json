@@ -1,0 +1,49 @@
+{
+  "skill_name": "monitoring-patterns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I implement structured logging in my Python application?",
+      "expected_output": "Use structlog with JSON output, include context (user_id, request_id), set appropriate log levels.",
+      "assertions": [
+        "Shows structlog configuration",
+        "Explains JSON output format",
+        "Mentions context enrichment",
+        "Lists log level guidelines"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I collect and expose metrics in my API?",
+      "expected_output": "Use Prometheus client libraries, create counters/histograms/gauges, expose /metrics endpoint.",
+      "assertions": [
+        "Shows Counter/Histogram/Gauge usage",
+        "Explains label naming",
+        "Mentions /metrics endpoint",
+        "Lists key metrics to track"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I set up health checks for my containerized application?",
+      "expected_output": "Implement liveness and readiness probes, add HEALTHCHECK to Dockerfile, check dependencies.",
+      "assertions": [
+        "Differentiates liveness vs readiness",
+        "Shows HEALTHCHECK syntax",
+        "Mentions dependency checks",
+        "Provides FastAPI/Express examples"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How do I implement distributed tracing in a microservices architecture?",
+      "expected_output": "Use OpenTelemetry, create spans with context, export to Jaeger/Zipkin, propagate trace IDs.",
+      "assertions": [
+        "Shows OpenTelemetry setup",
+        "Explains span creation",
+        "Mentions trace context propagation",
+        "Lists export options"
+      ]
+    }
+  ]
+}

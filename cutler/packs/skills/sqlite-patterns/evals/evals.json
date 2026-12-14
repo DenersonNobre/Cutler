@@ -1,0 +1,50 @@
+{
+  "skill_name": "sqlite-patterns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I'm getting 'database is locked' errors in my FastAPI app with SQLite. How do I fix this?",
+      "expected_output": "Enable WAL mode, set busy_timeout, use check_same_thread=False, and isolation_level=None.",
+      "assertions": [
+        "Mentions PRAGMA journal_mode = WAL",
+        "Mentions PRAGMA busy_timeout",
+        "Recommends check_same_thread=False",
+        "Recommends isolation_level=None"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I properly manage SQLite connections in a multi-threaded Python application?",
+      "expected_output": "Use check_same_thread=False, context manager pattern, PRAGMA settings on connection open.",
+      "assertions": [
+        "Explains check_same_thread=False",
+        "Provides context manager pattern",
+        "Shows PRAGMA configuration on connect",
+        "Mentions row_factory for dict access"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My SQLite database file is locked and I can't delete it on Windows. Error: WinError 32.",
+      "expected_output": "File is open by another connection. Wrap delete in try/except PermissionError.",
+      "assertions": [
+        "Identifies WinError 32 as file-in-use",
+        "Recommends try/except PermissionError",
+        "Explains GC may hold connections",
+        "Suggests context manager pattern"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "What PRAGMA settings should I use for a production SQLite database?",
+      "expected_output": "WAL mode, busy_timeout, synchronous=NORMAL, foreign_keys=ON, cache_size, mmap_size.",
+      "assertions": [
+        "Mentions journal_mode = WAL",
+        "Mentions busy_timeout",
+        "Mentions synchronous = NORMAL",
+        "Mentions foreign_keys = ON",
+        "Mentions cache_size or mmap_size"
+      ]
+    }
+  ]
+}

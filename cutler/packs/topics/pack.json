@@ -1,0 +1,10 @@
+{
+  "ID": "cutler-topics-pack",
+  "Name": "Cutler Stack Topics Pack",
+  "Version": "0.1.0",
+  "License": "Apache-2.0",
+  "Origin": "cutleria/oraculo-curated",
+  "RightsConfirmed": true,
+  "CoreCompatibility": ">=0.1.0",
+  "Dependencies": ["cutler-base-engineering"]
+}

@@ -1,0 +1,49 @@
+{
+  "skill_name": "testing-patterns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I structure my test suite following the test pyramid?",
+      "expected_output": "70% unit (fast, mocked), 20% integration (real DB/API), 10% E2E (browser). Prioritize unit tests.",
+      "assertions": [
+        "Explains test pyramid proportions",
+        "Differentiates unit/integration/E2E",
+        "Provides examples for each type",
+        "Mentions speed considerations"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I write unit tests with mocks in Python/pytest?",
+      "expected_output": "Use pytest-mock mocker.patch for mocking, create fixtures for reusable test data.",
+      "assertions": [
+        "Shows mocker.patch usage",
+        "Demonstrates fixture creation",
+        "Provides assert examples",
+        "Mentions isolation between tests"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My tests are flaky - they pass sometimes and fail other times. How do I fix this?",
+      "expected_output": "Check for race conditions, timezone issues, shared state, or network dependencies. Isolate tests, use deterministic data.",
+      "assertions": [
+        "Lists common causes of flaky tests",
+        "Recommends isolation techniques",
+        "Suggests deterministic fixtures",
+        "Mentions retry mechanisms"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How do I set up a CI pipeline for running tests?",
+      "expected_output": "Run lint, typecheck, unit tests, integration tests, and E2E tests in sequence. Fail fast on earlier steps.",
+      "assertions": [
+        "Shows CI workflow structure",
+        "Includes lint and typecheck steps",
+        "Separates test types",
+        "Mentions fail-fast strategy"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "skill_name": "git-avancado",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I have two Git remotes (Gitea and GitHub) and need to keep them in sync. How do I set this up?",
+      "expected_output": "Configure two remotes, push to both after each commit, verify with fetch --all and log comparison.",
+      "assertions": [
+        "Explains adding two remotes",
+        "Shows push to both remotes",
+        "Mentions fetch --all",
+        "Provides divergence check commands"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have a file that changes between machines but I want to ignore local changes. Should I use skip-worktree or assume-unchanged?",
+      "expected_output": "Use skip-worktree for files that change between machines (config files, lockfiles). assume-unchanged is for temporary ignoring.",
+      "assertions": [
+        "Recommends skip-worktree for config files",
+        "Explains difference between skip-worktree and assume-unchanged",
+        "Shows commands for both",
+        "Provides rule of thumb"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I need to remove a secret from my Git history. How do I do this safely?",
+      "expected_output": "Use git filter-repo, create backup branch first, re-add remote after filter, force push, collaborators must re-clone.",
+      "assertions": [
+        "Recommends filter-repo",
+        "Mentions backup branch",
+        "Explains remote removal",
+        "Mentions force push and re-clone"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "After merging a PR, my local branch has commits that should be on a different branch. How do I fix this?",
+      "expected_output": "Diagnose with git log --graph, move commits with cherry-pick, reset branch to remote.",
+      "assertions": [
+        "Shows diagnostic commands",
+        "Explains cherry-pick",
+        "Shows git reset to remote",
+        "Mentions checking branch current"
+      ]
+    }
+  ]
+}

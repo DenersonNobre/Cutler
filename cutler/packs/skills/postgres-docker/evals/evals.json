@@ -1,0 +1,49 @@
+{
+  "skill_name": "postgres-docker",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I set up PostgreSQL in Docker with proper volume management?",
+      "expected_output": "Docker compose with named volumes, init scripts, reset strategy.",
+      "assertions": [
+        "Mentions named volumes",
+        "Explains init scripts directory",
+        "Shows reset with down -v",
+        "Provides compose configuration"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My PostgreSQL container isn't initializing my schema. What's wrong?",
+      "expected_output": "Check /docker-entrypoint-initdb.d, alphabetical order, first-boot-only behavior.",
+      "assertions": [
+        "Checks init scripts directory",
+        "Explains alphabetical order",
+        "Mentions first-boot-only",
+        "Provides troubleshooting steps"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I run SQL commands against a PostgreSQL container in PowerShell?",
+      "expected_output": "Use Get-Content | docker exec -i, not PowerShell redirection.",
+      "assertions": [
+        "Mentions Get-Content pipe",
+        "Explains docker exec -i",
+        "Warns about PowerShell redirection",
+        "Provides example command"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "PostgreSQL container permissions are wrong. Tables are owned by root. How do I fix this?",
+      "expected_output": "Table ownership issue, GRANT doesn't fix, use proper user in compose, init scripts.",
+      "assertions": [
+        "Explains ownership vs permissions",
+        "Mentions GRANT limitation",
+        "Shows proper user configuration",
+        "Provides init script approach"
+      ]
+    }
+  ]
+}

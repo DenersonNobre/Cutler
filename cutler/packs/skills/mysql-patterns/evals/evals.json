@@ -1,0 +1,49 @@
+{
+  "skill_name": "mysql-patterns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I set up MySQL with correct charset (utf8mb4) for a new database?",
+      "expected_output": "Set character-set-server and collation-server in my.cnf, CREATE DATABASE with utf8mb4, SET NAMES for connections.",
+      "assertions": [
+        "Explains server-level charset config",
+        "Shows CREATE DATABASE with charset",
+        "Mentions SET NAMES for connections",
+        "Provides table creation example"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "When should I use InnoDB vs MyISAM in MySQL?",
+      "expected_output": "Use InnoDB for most cases (transactions, row locking, foreign keys). MyISAM only for read-only legacy tables.",
+      "assertions": [
+        "Lists InnoDB advantages",
+        "Explains MyISAM limitations",
+        "Recommends InnoDB as default",
+        "Mentions specific use cases"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I monitor and diagnose slow queries in MySQL?",
+      "expected_output": "Use SHOW PROCESSLIST, EXPLAIN, SHOW ENGINE INNODB STATUS for locks and deadlocks.",
+      "assertions": [
+        "Shows SHOW PROCESSLIST usage",
+        "Explains EXPLAIN output",
+        "Mentions SHOW ENGINE INNODB STATUS",
+        "Provides query optimization tips"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How do I set up MySQL in Docker with initialization scripts?",
+      "expected_output": "Mount ./init to /docker-entrypoint-initdb.d, create SQL files for charset and schema, use command for auth plugin.",
+      "assertions": [
+        "Shows volume mount for init scripts",
+        "Provides example init SQL files",
+        "Mentions mysql_native_password plugin",
+        "Shows environment variables"
+      ]
+    }
+  ]
+}

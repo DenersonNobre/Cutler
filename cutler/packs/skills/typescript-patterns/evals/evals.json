@@ -1,0 +1,49 @@
+{
+  "skill_name": "typescript-patterns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I implement a Result pattern in TypeScript for error handling?",
+      "expected_output": "Use discriminated union with {ok: true, value: T} and {ok: false, error: E}, type guard for checking.",
+      "assertions": [
+        "Defines Result type with discriminated union",
+        "Shows usage example with type narrowing",
+        "Mentions type guard for checking",
+        "Provides error handling pattern"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I create generic types that work with any data structure?",
+      "expected_output": "Use generics with constraints (extends keyof), utility types (Partial, Pick, Record).",
+      "assertions": [
+        "Shows generic function syntax",
+        "Explains constraint syntax (extends)",
+        "Lists common utility types",
+        "Provides real-world example"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I handle null/undefined safely in TypeScript?",
+      "expected_output": "Use optional chaining (?.), nullish coalescing (??), type guards, and strict null checks.",
+      "assertions": [
+        "Shows optional chaining",
+        "Explains nullish coalescing",
+        "Mentions type guards",
+        "Recommends strictNullChecks"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How do I configure tsconfig.json for a strict, maintainable project?",
+      "expected_output": "Enable strict mode, noUncheckedIndexedAccess, path aliases, and consistent casing.",
+      "assertions": [
+        "Shows strict: true",
+        "Lists recommended strict options",
+        "Explains path aliases",
+        "Mentions noUncheckedIndexedAccess"
+      ]
+    }
+  ]
+}

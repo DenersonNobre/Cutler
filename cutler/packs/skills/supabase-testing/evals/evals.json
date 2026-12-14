@@ -1,0 +1,38 @@
+{
+  "skill_name": "supabase-testing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I write integration tests against Supabase with RLS?",
+      "expected_output": "RLS-aware test suite, create test users, two-user isolation, unique emails per run.",
+      "assertions": [
+        "Mentions RLS-aware testing",
+        "Explains test user creation",
+        "Shows two-user isolation",
+        "Provides unique email strategy"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My Supabase tests are failing with PGRST301 error. What's wrong?",
+      "expected_output": "RLS policy blocking access, need to create test user with proper session, check policies.",
+      "assertions": [
+        "Identifies PGRST301 as RLS error",
+        "Explains session requirement",
+        "Shows test user creation",
+        "Provides policy check steps"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I clean up test data after Supabase integration tests?",
+      "expected_output": "Admin API cleanup, sequential execution, maxWorkers: 1, unique identifiers.",
+      "assertions": [
+        "Mentions admin API cleanup",
+        "Explains sequential execution",
+        "Shows maxWorkers: 1",
+        "Provides unique identifiers"
+      ]
+    }
+  ]
+}

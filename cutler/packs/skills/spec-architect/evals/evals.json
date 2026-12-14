@@ -1,0 +1,49 @@
+{
+  "skill_name": "spec-architect",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Preciso criar a arquitetura de um novo projeto a partir de uma ideia do usuário. Como estruturar a documentação e os planos para os agentes executarem sem alucinações?",
+      "expected_output": "Estruturar a separação em docs/ (permanente com SPEC.md e DESIGN.md) e docs/plan/ (dinâmico com README.md, EPIC-00-FUNDACAO.md e épicos funcionais fatiados por casos de uso atômicos com Gherkin e tasks).",
+      "assertions": [
+        "Menciona a separação entre docs/ e docs/plan/",
+        "Define SPEC.md com invariantes de domínio e portas/DIP",
+        "Exige a obrigatoriedade da EPIC-00-FUNDACAO",
+        "Estrutura casos de uso com Gherkin e tasks técnicas atômicas"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Como modelar as regras de domínio de uma aplicação para evitar que os agentes coders quebrem invariantes ou criem código acoplado?",
+      "expected_output": "Aplicar o spec_template.md para definir Linguagem Ubíqua, Invariantes de negócio INV-XX, Entidades/Value Objects, Portas de dependência (ISP/DIP) e taxonomia de erros com Result Pattern.",
+      "assertions": [
+        "Aplica a definição de Linguagem Ubíqua",
+        "Define invariantes formais de domínio (INV-XX)",
+        "Utiliza contratos de portas (DIP/Hexagonal) com interfaces segregadas",
+        "Adota o Result Pattern para falhas esperadas no lugar de exceptions"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Como organizar a ordem de execução dos épicos de um projeto no docs/plan/README.md?",
+      "expected_output": "Ordenar os épicos em DAG de dependências mínimas primeiro, antecedidos obrigatoriamente pela EPIC-00-FUNDACAO, com desempate pelo critério Risk-First e Core-First.",
+      "assertions": [
+        "EPIC-00-FUNDACAO executada antes de qualquer código de negócio",
+        "Ordenação topológica via DAG sem ciclos",
+        "Desempate por critério Risk-First / Core-First",
+        "Matriz consolidada de status e dependências no docs/plan/README.md"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Qual é o protocolo de delegação e handoff do arquiteto para os subagentes coders?",
+      "expected_output": "Passar prompt com o ID do caso de uso atômico e referência a SPEC.md, instruindo o Coder a trabalhar com TDD, build verde e commit atômico no formato Conventional Commits.",
+      "assertions": [
+        "Isolamento de contexto por Caso de Uso (UC-XX.YY)",
+        "Referência à SPEC.md como a verdade do domínio",
+        "Exigência de TDD e gates de build/testes verdes",
+        "Commit atômico no padrão Conventional Commits com atualização da documentação no mesmo commit"
+      ]
+    }
+  ]
+}

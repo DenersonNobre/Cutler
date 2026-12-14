@@ -1,0 +1,49 @@
+{
+  "skill_name": "windows-junction-oraculo",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I set up a oraculo repository with junctions on Windows?",
+      "expected_output": "Create junctions from home to repo, migrate folders safely, post-format restore.",
+      "assertions": [
+        "Explains junction creation",
+        "Shows safe migration steps",
+        "Provides post-format restore",
+        "Mentions PowerShell gotchas"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "My junction broke after a Windows update. How do I fix it?",
+      "expected_output": "Check junction target, recreate if needed, verify with Get-Item.",
+      "assertions": [
+        "Checks junction target",
+        "Provides recreation steps",
+        "Shows verification command",
+        "Mentions common causes"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I share skills between multiple LLM agents using junctions?",
+      "expected_output": "Create junction from agent skills directory to shared repo, manage skill lifecycle.",
+      "assertions": [
+        "Explains junction sharing",
+        "Shows agent-specific setup",
+        "Provides skill lifecycle management",
+        "Mentions multi-LLM support"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "PowerShell is having issues with junctions. What are the common gotchas?",
+      "expected_output": "Path resolution, relative vs absolute, Set-Location vs pushd, error handling.",
+      "assertions": [
+        "Mentions path resolution issues",
+        "Explains relative vs absolute paths",
+        "Shows Set-Location vs pushd",
+        "Provides error handling"
+      ]
+    }
+  ]
+}

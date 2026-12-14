@@ -1,0 +1,49 @@
+{
+  "skill_name": "fpc-runtime-debugging",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "TBreezeFilters.Capitalize('hello') lança EStackOverflow quando o package Breeze é compilado, mas o mesmo código inline num program funciona. Como diagnosticar?",
+      "expected_output": "Com o assembly -al: compilar a unit com -al, inspecionar o listing procurando call para o próprio label (self-recursion); suspeitar de método de classe Length que oculta System.Length; explicar que o diferencial unit-vs-program é armadilha; fix System.Length.",
+      "assertions": [
+        "Menciona compilar a unit com -al e inspecionar o listing .s",
+        "Identifica self-recursion: função que faz call ao próprio label",
+        "Suspeita de método de classe ocultando built-in (ex.: Length sombreando System.Length)",
+        "Aplica fix com qualificação System.Length"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Um crash só acontece quando a unit é compilada separada; inline no program não reproduz. O que concluir?",
+      "expected_output": "Não concluir que é problema de compilação unit vs program; o diferencial só mostra que a classe compilada é o gatilho. Ir ao assembly -al para achar a chamada recursiva (a unit contém a classe que o program inline não compila).",
+      "assertions": [
+        "Descarta a conclusão de que unit-vs-program é a causa raiz",
+        "Manda ir ao assembly -al (scripts/fpc-find-selfrecursion.ps1)",
+        "Explica que a unit compilada contém a classe/método que o inline não tem",
+        "NÃO atribui o crash a 'operator overloads de Variant'"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Escrevi um método de classe chamado Length que usa Variant e agora Length(S) dentro dele recursa infinitamente.",
+      "expected_output": "Reconhece shadowing: método de classe Length oculta System.Length dentro da classe; usar System.Length(S) para o built-in; verificar outros métodos da classe (Copy, Str, etc.) que usam o built-in desqualificado.",
+      "assertions": [
+        "Identifica o shadowing do built-in pelo método de classe",
+        "Recomenda qualificar com System.Length",
+        "Verifica outros built-ins sombreados na mesma classe",
+        "Explica o mecanismo: Length(S) resolve para o método, não para o built-in"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Um colega registrou em LEARNINGS que 'Variant > Variant causa stack overflow' e o fix não funciona no meu caso. O que fazer?",
+      "expected_output": "Tratar a causa raiz documentada como hipótese: sondas isoladas (String(Variant), Variant > Variant em loop) refutam a teoria; re-derivar via assembly -al; corrigir o registro no mesmo commit quando a causa real divergir.",
+      "assertions": [
+        "Trata a causa raiz documentada como hipótese, não verdade",
+        "Sugere sondas isoladas para refutar/confirmar a teoria Variant",
+        "Vai ao assembly -al para re-derivar a causa real",
+        "Manda corrigir o registro (LEARNINGS/topics) no mesmo commit"
+      ]
+    }
+  ]
+}

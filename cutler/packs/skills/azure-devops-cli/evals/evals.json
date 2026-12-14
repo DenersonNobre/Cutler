@@ -1,0 +1,35 @@
+{
+  "skill_name": "azure-devops-cli",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Como listar os pull requests abertos no Azure DevOps via CLI?",
+      "expected_output": "Utilizar o comando az repos pr list filtrando por status active.",
+      "assertions": [
+        "Menciona o comando az repos pr list",
+        "Utiliza o filtro de status active ou similar",
+        "Indica a configuração prévia de organização e projeto padrão"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Como disparar a execução de uma pipeline no Azure DevOps pelo terminal?",
+      "expected_output": "Executar az pipelines run especificando o nome ou ID da pipeline.",
+      "assertions": [
+        "Utiliza o comando az pipelines run",
+        "Menciona o parâmetro --name ou --id",
+        "Explica como acompanhar o status da execução"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Como criar um work item do tipo Bug associado ao projeto corrente?",
+      "expected_output": "Executar az boards work-item create informando o tipo Bug e o título.",
+      "assertions": [
+        "Utiliza az boards work-item create",
+        "Especifica o parâmetro --type Bug",
+        "Informa o título via --title"
+      ]
+    }
+  ]
+}

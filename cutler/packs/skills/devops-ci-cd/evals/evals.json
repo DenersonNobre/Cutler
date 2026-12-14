@@ -1,0 +1,61 @@
+{
+  "skill_name": "devops-ci-cd",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My Gitea Actions job is stuck in pending state and never runs. What's wrong?",
+      "expected_output": "Diagnosis: labels don't match runs-on value. Check real labels with docker exec devops-act_runner cat /data/.runner, ensure runs-on matches a declared label. Mention diagnostic script.",
+      "assertions": [
+        "Identifies label mismatch as cause",
+        "Provides command to check real labels",
+        "Mentions diagnose-gitea-runner.ps1 script",
+        "Explains how labels drive scheduling"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I check the status of Gitea Actions runs? Is there an API endpoint?",
+      "expected_output": "Explanation that Gitea 1.22 has no REST endpoint for runs/tasks. Status lives in SQLite gitea.db. Provide docker cp command and SQL query.",
+      "assertions": [
+        "States no REST endpoint exists",
+        "Explains SQLite is authoritative source",
+        "Provides docker cp command",
+        "Provides SQL query for status"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My job container can't resolve 'gitea' hostname. The checkout action fails with 'Could not resolve host: gitea'.",
+      "expected_output": "Fix: runner config.yml needs container.network set to compose network name (e.g. devops_devops). Confirm with docker network ls.",
+      "assertions": [
+        "Identifies container.network as fix",
+        "Explains ephemeral network issue",
+        "Provides docker network ls command",
+        "Mentions CONFIG_FILE env var"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Quero registrar um runner do Gitea no meu container. Como faço?",
+      "expected_output": "Steps: generate token with docker exec -u 1000 (non-root!), store in .env, verify labels with cat /data/.runner.",
+      "assertions": [
+        "Mentions -u 1000 for non-root",
+        "Explains token goes in .env (gitignored)",
+        "Provides verification command",
+        "Warns about root causing error"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Stack bring-up checklist for Gitea Actions + Traefik + Registry?",
+      "expected_output": "Checklist: .env configured, docker network ls confirms network, runner labels match runs-on, docker compose ps shows healthy, Traefik can reach Gitea.",
+      "assertions": [
+        "Includes .env configuration",
+        "Includes network verification",
+        "Includes label matching check",
+        "Includes service health check",
+        "Includes Traefik connectivity test"
+      ]
+    }
+  ]
+}

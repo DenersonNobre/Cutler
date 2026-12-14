@@ -1,0 +1,63 @@
+{
+  "skill_name": "nestjs-auth",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "All my NestJS routes are returning 401 even with a valid JWT token. What's wrong?",
+      "expected_output": "Diagnosis of JwtModule.register() timing bug: it reads JWT_SECRET before ConfigModule loads .env. Fix: use JwtModule.registerAsync() with ConfigService.",
+      "assertions": [
+        "Identifies JwtModule.register() timing bug",
+        "Recommends registerAsync with ConfigService",
+        "Explains why register() fails (reads env before ConfigModule)",
+        "Provides code example for the fix"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I implement refresh token rotation in NestJS to invalidate reused tokens?",
+      "expected_output": "Explanation of token_version column, comparing payload.token_version vs usuario.token_version on refresh, incrementing after each refresh.",
+      "assertions": [
+        "Mentions token_version column in user entity",
+        "Explains comparison logic (payload vs DB)",
+        "Mentions incrementing after refresh",
+        "Explains reset on login"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My NestJS endpoint is accepting extra fields that shouldn't be allowed. How do I fix this?",
+      "expected_output": "ValidationPipe global setup with whitelist: true and forbidNonWhitelisted: true, transform: true for query params.",
+      "assertions": [
+        "Recommends ValidationPipe global",
+        "Mentions whitelist: true",
+        "Mentions forbidNonWhitelisted: true",
+        "Explains transform: true for query params"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "I'm getting a 500 error when a user tries to register with an existing email. How do I return 409 instead?",
+      "expected_output": "PostgreSQL unique violation (23505) mapping to ConflictException, with exception filter pattern.",
+      "assertions": [
+        "Identifies PostgreSQL error code 23505",
+        "Recommends ConflictException",
+        "Provides exception filter code",
+        "Explains the QueryFailedError pattern"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "NestJS setup checklist for authentication with JWT, RBAC, and rate limiting?",
+      "expected_output": "Checklist: JwtModule.registerAsync, APP_GUARD with JwtAuthGuard, @Public() on unprotected routes, token_version column, ValidationPipe global, ThrottlerGuard. Mention validation script.",
+      "assertions": [
+        "Includes JwtModule.registerAsync",
+        "Includes APP_GUARD registration",
+        "Includes @Public() decorator",
+        "Includes token_version column",
+        "Includes ValidationPipe global",
+        "Includes ThrottlerGuard",
+        "Mentions validate-nestjs-auth.ps1 script"
+      ]
+    }
+  ]
+}

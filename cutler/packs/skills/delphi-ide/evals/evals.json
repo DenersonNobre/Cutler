@@ -1,0 +1,50 @@
+{
+  "skill_name": "delphi-ide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My Delphi project won't compile after adding a new unit. The error says 'Unit not found'. How do I fix this?",
+      "expected_output": "Check .dproj for unit reference, ensure file exists in correct directory, add to Project Manager, verify search paths.",
+      "assertions": [
+        "Mentions .dproj configuration",
+        "References Project Manager sync",
+        "Mentions search paths",
+        "Provides MSBuild or IDE steps"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I set up a .gitignore for a Delphi project?",
+      "expected_output": "Comprehensive .gitignore covering __history, __recovery, .identcache, .tvsconfig, .dproj.local, bin/, lib/.",
+      "assertions": [
+        "Includes __history directory",
+        "Includes __recovery directory",
+        "Includes .identcache",
+        "Includes build output directories",
+        "Excludes .dpr and .dpk from ignore"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My Delphi project has encoding corruption. Some Portuguese characters are showing as garbage. How do I fix this?",
+      "expected_output": "Diagnosis of ANSI-1252 vs UTF-8 mojibake, selective byte-span reversal, validation with ast.parse or similar.",
+      "assertions": [
+        "Identifies ANSI-1252 vs UTF-8 conflict",
+        "Recommends selective reversal strategy",
+        "Mentions mojibake patterns (Ã©, Ã£, etc.)",
+        "Provides validation approach"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How do I build a Delphi project from the command line?",
+      "expected_output": "MSBuild or DCC32 commands with platform/configuration flags, example: msbuild project.dproj /p:Config=Release /p:Platform=Win32.",
+      "assertions": [
+        "Provides MSBuild command",
+        "Mentions configuration (Debug/Release)",
+        "Mentions platform (Win32/Win64)",
+        "Includes example command"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "skill_name": "opencode-cli-discovery",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "To tentando chamar o opencode por Start-Process no PowerShell e ele responde 'nao e um app Win32 valido'. O opencode esta instalado e roda normal no terminal.",
+      "expected_output": "The PATH entry is the npm shim (opencode.ps1/.cmd), not the real executable. Derive the .exe from the shim itself (the .ps1 references $basedir, the .cmd references %dp0%) instead of hardcoding the path, because the package name has changed over time (@opencode-ai/cli -> @opencode/cli). Use the resolved path for Start-Process.",
+      "assertions": [
+        "Identifies the PATH shim (npm wrapper) as the cause",
+        "Explains deriving the real .exe from the shim rather than hardcoding",
+        "Mentions the package path containing node_modules and @opencode/cli/bin",
+        "Warns that the package/segment name has changed across versions"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Criei a persona 'triagem' em opencode/config/agent/triagem.md, com `name` e `description` no frontmatter. O arquivo esta no disco e o opencode carrega as outras personas desse mesmo diretorio, mas quando chamo task com subagent_type triagem recebo 'Unknown agent type: triagem is not a valid agent type'. Como eu descubro a causa?",
+      "expected_output": "Two silent loader failures produce exactly this symptom. (a) A duplicated YAML key in the frontmatter makes a strict parser drop the whole frontmatter, so the agent is not registered at all - no error, no warning. (b) A missing `mode: subagent` registers the persona as `primary`, and `task` only sees subagents. The registry id is the FILE name, not the `name:` field, and the registry is loaded at server boot, so a running session may be stale. Verify what the loader actually registered in a NEW process, and detect duplicates by counting keys in the RAW TEXT (a normalized dict never reports a duplicate). A static project gate on the frontmatter catches both causes before runtime.",
+      "assertions": [
+        "Names a duplicated YAML key as a cause that silently drops the frontmatter (agent absent from the loader)",
+        "Names a missing/incorrect mode as a cause (no `mode: subagent` registers as primary, unusable as subagent_type)",
+        "States the registry id comes from the file name, not from the name field",
+        "Requires verifying against the loader's registered list, in a new process (registry is boot-loaded)",
+        "Requires detecting duplicates in the raw text, not in the already-parsed object"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "O health check do meu repo acusa 'ERRO: claims nao executa (exit 5)' quando eu rodo ele de A:\\ferramentas\\puro, mas o mesmo check passa quando o hook roda no commit. O binario funciona perfeitamente.",
+      "expected_output": "The sanity probe runs with the caller's working directory. claims resolves the repo from the current directory: outside a git repo it exits 5 ('nao e um repo git valido em .'), at the repo root it exits 1, which passes the exit <= 2 check. Fix by pinning the CWD to the repo for the probe (Push-Location/Pop-Location) and capturing LASTEXITCODE before Pop-Location. Git hooks run at the repo root, which is why the hook never sees it.",
+      "assertions": [
+        "Identifies the caller's working directory as the root cause",
+        "Explains the exit-code difference (5 outside a git repo vs 1 inside)",
+        "Recommends pinning the CWD for the probe",
+        "Notes that hooks run at the repo root, hiding the defect at commit time"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Escrevi um check novo no health do projeto. Como eu garanto que ele realmente pega o defeito que ele diz pegar, e nao so passa sempre?",
+      "expected_output": "Negative control: mutate the real artifact (not a copy), require a non-zero exit, restore in a finally block (git checkout --) and revalidate the green baseline. Keep a faithful copy of the failing artifact while building the repro, otherwise the repro is fixed and the defect has no proof. Keep checks independent, because a gate that continues on the first error never runs the following checks of the same class. Version the harness: a harness that only runs in %TEMP% is not evidence, and self-reported counts are not falsifiable, so publish the list of mutations.",
+      "assertions": [
+        "Prescribes mutating the real artifact and requiring a non-zero exit",
+        "Requires restoring in a finally block and revalidating the baseline",
+        "Warns against fixing the repro while writing the test",
+        "Notes that a gate continuing on the first error hides the following checks",
+        "Requires a versioned harness and rejects self-reported counts as evidence"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Quais agentes e subagentes estao realmente registrados nesta maquina, quais sao internos, e quantos modelos o catalogo expoe hoje?",
+      "expected_output": "Use `opencode debug agents`, which returns a pure JSON array with id/name/mode/hidden; `agent list` was removed in V2. Filter the hidden flag to separate internal agents (compaction/summary/title) from the visible ones. Use `opencode models` for the catalogue (provider/model lines) and `--version` to record the version the answer refers to.",
+      "assertions": [
+        "Uses `opencode debug agents` rather than `agent list`",
+        "States that `agent list` was removed in V2",
+        "Uses the hidden flag to separate internal from visible agents",
+        "Uses `opencode models` for the catalogue",
+        "Records the CLI version alongside the answer"
+      ]
+    }
+  ]
+}

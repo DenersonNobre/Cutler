@@ -1,0 +1,49 @@
+{
+  "skill_name": "security-patterns",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "How do I implement JWT authentication securely in my API?",
+      "expected_output": "Use short expiry, store secrets securely, validate tokens, implement refresh tokens.",
+      "assertions": [
+        "Shows JWT creation with expiry",
+        "Explains secure secret storage",
+        "Mentions token validation",
+        "Recommends refresh tokens"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "How do I prevent SQL injection in my database queries?",
+      "expected_output": "Use parameterized queries, never concatenate user input into SQL strings.",
+      "assertions": [
+        "Shows parameterized query example",
+        "Explains why concatenation is dangerous",
+        "Mentions ORM as alternative",
+        "Provides before/after comparison"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "How do I configure CORS securely for my API?",
+      "expected_output": "Specify exact origins (never *), limit methods and headers, enable credentials carefully.",
+      "assertions": [
+        "Explains why * is dangerous",
+        "Shows specific origin configuration",
+        "Lists allowed methods/headers",
+        "Mentions credentials flag"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "How do I manage secrets and credentials securely?",
+      "expected_output": "Use environment variables, never commit secrets, use Docker secrets or vault solutions.",
+      "assertions": [
+        "Recommends environment variables",
+        "Explains .env file risks",
+        "Shows Docker secrets usage",
+        "Lists common mistakes"
+      ]
+    }
+  ]
+}
